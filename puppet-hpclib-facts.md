@@ -116,3 +116,26 @@ Example:
       wan: 
         - bond1
 ~~~
+
+Profiles
+========
+
+The profiles corresponding to each roles are defined in hiera.
+
+``myprofiles``
+--------------
+
+Array of active profiles on the current node.
+
+``profiles``
+------------
+
+Hash with roles as keys and array of active profiles for this node type as value.
+
+Roles
+=====
+
+``puppet_role``
+---------------
+
+Roles are derived from the name of the node: ``<cluster_prefix><role><numerical_id>``. The ``cluster_prefix`` is read from hiera. The ``numerical_id`` is optional. If nothing matches, the role is ``default``. 
