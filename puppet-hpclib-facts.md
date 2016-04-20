@@ -12,3 +12,107 @@ String giving the current execution context, possible values are:
 * ``ondisk``, the system has been installed on disk and is running
 * ``diskless-preinit``, first run on a diskless system before downloading the system image
 * ``diskless-postinit``, the system has been booted from a diskless image and is running
+
+Network
+=======
+
+Define the network configuration, the data are coming from hiera (``net_topology`` and ``master_network``).
+
+``netconfig``
+-------------
+
+Hash defining for each interface the IP address to configure.
+
+Same on all nodes.
+
+Example:
+
+~~~
+    netconfig: 
+      eth0: 
+        - "10.100.4.1/255.255.248.0"
+      bond1: 
+        - "192.168.42.47/255.255.255.0"
+        - "192.168.42.57/255.255.255.0"
+~~~
+
+``dhcpconfig``
+--------------
+
+Hash defining for each node in the HPC cluster a pair macaddress/ipaddress.
+
+Same on all nodes.
+
+Example:
+
+~~~
+    dhcpconfig: 
+      genadmin1: 
+        macaddress: "52:54:00:c1:c4:9c"
+        ipaddress: "10.100.0.1"
+      gencritical1: 
+        macaddress: "52:54:00:65:e5:74"
+        ipaddress: "10.100.2.11"
+      gencritical2: 
+        macaddress: "52:54:00:48:63:38"
+        ipaddress: "10.100.2.12"
+~~~
+
+``hostfile``
+------------
+
+For each node give the hostname/ip address association. 
+
+Same on all nodes.
+
+Example:
+
+~~~
+    hostfile: 
+      genadmin1: "10.100.0.1"
+      extgenadmin1: "192.168.42.41"
+      gencritical1: "10.100.2.11"
+      gencritical: "10.100.2.10"
+      extgencritical1: "192.168.42.43"
+      extgencritical: "192.168.42.53"
+      gencritical2: "10.100.2.12"
+      extgencritical2: "192.168.42.44"
+~~~
+
+``ifaces_target``
+-----------------
+
+``mymasternet``
+---------------
+
+Broken down master_network line for the current node.
+
+Example:
+
+~~~
+    mymasternet: 
+      - "52:54:00:07:5b:ac,52:54:00:d8:97:45,52:54:00:88:aa:38,52:54:00:8a:07:d3"
+      - "bond0,bond1,eth0,eth1,eth2,eth3"
+      - "genmisc1,genmisc,extgenmisc1,extgenmisc"
+      - "10.100.2.21,10.100.2.20,192.168.42.45,192.168.42.55"
+      - "255.255.248.0,255.255.255.0"
+      - "0@0@0"
+      - "0@0@0,0@1@0,1@2@1,1@3@1"
+      - "0@0,1@1,2@2,3@3"
+
+~~~
+
+``mynet_topology``
+------------------
+
+Network topology from the perspective of the current node, gives where each network is connected on the current node.
+
+Example:
+
+~~~
+    mynet_topology: 
+      clusterloc: 
+        - eth0
+      wan: 
+        - bond1
+~~~
