@@ -105,16 +105,21 @@ Example:
 ``mynet_topology``
 ------------------
 
-Network topology from the perspective of the current node, gives where each network is connected on the current node.
+Network topology from the perspective of the current node, gives where each network is connected on the current node (``interfaces``) and the name of the network.
 
 Example:
 
 ~~~
     mynet_topology: 
       clusterloc: 
-        - eth0
+        interfaces: 
+          - eth0
+        name: CLUSTER
       wan: 
-        - bond1
+        interfaces: 
+          - bond1
+        name: EXT
+
 ~~~
 
 Profiles
