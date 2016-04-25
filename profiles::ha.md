@@ -31,6 +31,6 @@ profiles::ha::role_vservs:
     port:              '22'
     vip_name:          'wan_front'  
     real_server_hosts:
-      - 'genfront1'
+      - 'extgenfront1'
 ~~~
 
