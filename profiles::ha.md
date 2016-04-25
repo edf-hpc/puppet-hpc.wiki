@@ -3,7 +3,8 @@ role
 
 This profile describes HA configuration that are applied to all machine of the same role. This is done by configuring two hiera hashes:
 
-*for the virtual IP addresses (failover):
+* for the virtual IP addresses (failover):
+
 ~~~
 #### High-Availability Virtual IP addresses ######
 profiles::ha::role_vips:
@@ -21,7 +22,8 @@ profiles::ha::role_vips:
     auth_secret: 'SECRET' 
 ~~~
 
-*One for the virtual servers (load balancing):
+* One for the virtual servers (load balancing):
+
 ~~~
 profiles::ha::role_vservs:
   wan_front_ssh:
