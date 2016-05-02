@@ -137,6 +137,20 @@ Array of active profiles on the current node.
 
 Hash with roles as keys and array of active profiles for this node type as value.
 
+``my_XXXXXX_{server,relay,mirror}``
+-----------------------------------
+
+Those facts give for each profile ``profiles::XXXXXX::{server,relay,mirror}`` which role has the profile defined. This value can then be used elsewhere in the configuration to configure the clients.
+
+Example:
+
+~~~
+    my_conman_server: misc
+    my_ntp_server: critical
+    my_dns_server: critical
+    my_postfix_relay: misc
+~~~
+
 Roles
 =====
 
