@@ -3,7 +3,7 @@ Hiera Configuration
 
 THe MariaDB/Galera cluster should be configured in your hiera to have a working configuration:
 
-~~~
+~~~yaml
 ###### Slurm DBD database #### 
 galera_base_name:             "%{hiera('cluster_prefix')}%{::my_db_server}"
 mariadb::galera_conf_options:  
