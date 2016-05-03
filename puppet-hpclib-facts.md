@@ -154,7 +154,32 @@ Example:
 Roles
 =====
 
+
 ``puppet_role``
 ---------------
 
-Roles are derived from the name of the node: ``<cluster_prefix><role><numerical_id>``. The ``cluster_prefix`` is read from hiera. The ``numerical_id`` is optional. If nothing matches, the role is ``default``. 
+Roles are derived from the name of the node: ``<cluster_prefix><role><numerical_id>``. The ``cluster_prefix`` is read from hiera. If nothing matches, the role is ``default``. 
+
+``hosts_by_role``
+-----------------
+
+Hash giving a list of hostnames by role, the source is the ``hostfile`` fact (see above). All host names matching the rule of ``puppet_role`` will be included, ``default`` role is not included.
+
+~~~
+    hosts_by_role: 
+      admin: 
+        - genadmin1
+      critical: 
+        - gencritical1
+        - gencritical2
+      misc: 
+        - genmisc1
+        - genmisc2
+      batch: 
+        - genbatch1
+        - genbatch2
+      front: 
+        - genfront1
+      cn: 
+        - gencn01
+~~~
