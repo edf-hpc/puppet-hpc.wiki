@@ -5,7 +5,7 @@ This profile describes HA configuration that are applied to all machine of the s
 
 * for the virtual IP addresses (failover):
 
-~~~
+~~~yaml
 #### High-Availability Virtual IP addresses ######
 profiles::ha::role_vips:
   clusterloc_misc:
@@ -24,7 +24,7 @@ profiles::ha::role_vips:
 
 * One for the virtual servers (load balancing):
 
-~~~
+~~~yaml
 profiles::ha::role_vservs:
   wan_front_ssh:
     ip_address:        '192.168.42.57'
