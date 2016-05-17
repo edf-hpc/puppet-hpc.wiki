@@ -97,12 +97,8 @@ key3=1,2
 
 ~~~
 
-
-###``ini_flat``:
-``data`` is a hash of entries.
-
 ###``keyval``:
-``data`` is a hash of key value pairs. No comment allowed. 
+``data`` is a hash of entries.
 
 ###``linebyline``:
 ``data`` is an array of lines dumped into the file
