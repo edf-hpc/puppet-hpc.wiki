@@ -93,7 +93,7 @@ key2=1,2,3,4
 #Ordered letters
 key1=a,c,d
 #Ordered numbers
-key3=>1,2
+key3=1,2
 
 ~~~
 
