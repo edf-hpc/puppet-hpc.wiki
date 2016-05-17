@@ -59,22 +59,22 @@ Comment can be undefined or ommited.
 ~~~
 "SectionA" => {
   "key1" => {
-     "value"   => "a,b,c,d"
-     "comment" => "Ordered letters"
-   }
+     "value"   => "a,b,c,d",
+     "comment" => "Ordered letters",
+   },
   "key2" => {
-     "value"   => "1,2,3,4"
-     "comment" => "Ordered numbers"
+     "value"   => "1,2,3,4",
+     "comment" => "Ordered numbers",
    }
 },
 "SectionB" => {
   "key1" => {
-     "value"   => "a,c,d"
-     "comment" => "Ordered letters"
+     "value"   => "a,c,d",
+     "comment" => "Ordered letters",
   },
   "key3" => {
-     "value"   => "1,2"
-     "comment" => "Ordered numbers"
+     "value"   => "1,2",
+     "comment" => "Ordered numbers",
    },
 }
 
@@ -87,7 +87,7 @@ If the separator is ``=``, it will be written as:
 #Ordered letters
 key1=a,b,c,d
 #Ordered numbers
-key2=1,2,3,4"
+key2=1,2,3,4
 
 [SectionB]
 #Ordered letters
