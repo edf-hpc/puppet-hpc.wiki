@@ -1,4 +1,4 @@
-* [Dependencies]()
+* [Dependencies](Dependencies)
 * Operations
   * [Clara](Operations Clara)
   * [MariaDB/Galera](Operations MariaDB Galera)
