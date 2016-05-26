@@ -115,10 +115,12 @@ Example:
         interfaces: 
           - eth0
         name: CLUSTER
+        firewall_zone: clstr
       wan: 
         interfaces: 
           - bond1
         name: EXT
+        firewall_zone: wan
 
 ~~~
 
