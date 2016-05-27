@@ -2,6 +2,7 @@
 * Operations
   * [Clara](Operations Clara)
   * [MariaDB/Galera](Operations MariaDB Galera)
+  * [OpenLDAP](Operations OpenLDAP)
   * [SlurmDBD](Operations SlurmDBD)
 * Profiles
   * [clush](profiles clush)
