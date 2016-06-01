@@ -49,10 +49,53 @@ To configure ``eyaml(1)`` itself, the following file should be created: ``/etc/e
 ---
 pkcs7_private_key: '/etc/puppet/secure/keys/private_key.pkcs7.pem'
 pkcs7_public_key: '/etc/puppet/secure/keys/public_key.pkcs7.pem'
-EOF
 ~~~
 
-Puppet and Hiera
-----------------
+Puppet
+------
 
+Puppet must be configured to search for the modules in the shared ``/admin``. The following file can be used on debian and also search modules installed with debian packages:
 
+~~~ini
+[main]
+logdir=/var/log/puppet
+vardir=/var/lib/puppet
+ssldir=/var/lib/puppet/ssl
+rundir=/var/run/puppet
+basemodulepath=$confdir/modules:/usr/share/puppet/modules:/admin/restricted/puppet-hpc/puppet-config/cluster:/admin/restricted/puppet-hpc/puppet-config/modules
+prerun_command=/etc/puppet/etckeeper-commit-pre
+postrun_command=/etc/puppet/etckeeper-commit-post
+stringify_facts=false
+hiera_config=/etc/puppet/hiera.yaml
+
+[master]
+# These are needed when the puppetmaster is run by passenger
+# and can safely be removed if webrick is used.
+ssl_client_header = SSL_CLIENT_S_DN 
+ssl_client_verify_header = SSL_CLIENT_VERIFY
+
+~~~
+
+Hiera 
+-----
+
+Hiera is configured to search for values in the generic configuration repository, then in a few files for all nodes, then in files specific for each *role*.
+
+~~~yaml
+:backends:
+  - eyaml
+:eyaml:
+  :datadir:           /admin/restricted/hieradata
+  :pkcs7_private_key: /etc/puppet/secure/keys/private_key.pkcs7.pem
+  :pkcs7_public_key:  /etc/puppet/secure/keys/public_key.pkcs7.pem
+  :extension:         'yaml'
+:hierarchy:
+  - private/thcluster/roles/%{puppet_role}
+  - generic/default/roles/%{puppet_role}
+  - private/cluster
+  - private/network
+  - private/edf_hpc
+  - generic/common
+  - generic/%{osfamily}/common
+
+~~~
