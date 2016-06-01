@@ -99,8 +99,28 @@ net_topology:
         'firewall_zone':   'clstr'
 ~~~
 
+Bonding
+-------
+
+Some network interfaces are bonded together for load balancing and high availability. The bonding definition is done in hiera. If the bonding is uniform (same bond interface on same slaves interfaces) between nodes, this can be done at the *cluster* level. In case of differences between nodes, it must be done higher in the hierarchy (*role* or *node*).
+
+~~~yaml
+bondcfg: 
+    'bond0': 
+      'slaves':           
+         - 'eth0'
+         - 'eth1'
+      'options':  'mode=active-backup primary=eth0'
+    'bond1':
+      'slaves': 
+         - 'eth2' 
+         - 'eth3'
+      'options':  'mode=active-backup primary=eth2'
+~~~
+
 Master Network
 --------------
+
 
 Node definitions
 ================
