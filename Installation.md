@@ -27,29 +27,6 @@ The layout setup should be done on the first node with ``/admin`` available. Thi
   * ``public``
     * ``http``
 
-Hiera-eyaml bootstraping
-------------------------
-
-It is recomended to use [Hiera EYAML](https://github.com/TomPoulton/hiera-eyaml) to store secret values. The keys must be created on the first node.
-
-~~~
-# mkdir /etc/puppet/secure
-# cd /etc/puppet/secure/
-# eyaml createkeys
-[hiera-eyaml-core] Created key directory: ./keys
-Keys created OK
-# chown -R puppet:puppet /etc/puppet/secure/keys
-# chmod -R 0500 /etc/puppet/secure/keys
-# chmod 0400 /etc/puppet/secure/keys/*.pem
-~~~
-
-To configure ``eyaml(1)`` itself, the following file should be created: ``/etc/eyaml/config.yaml``
-
-~~~yaml
----
-pkcs7_private_key: '/etc/puppet/secure/keys/private_key.pkcs7.pem'
-pkcs7_public_key: '/etc/puppet/secure/keys/public_key.pkcs7.pem'
-~~~
 
 Puppet
 ------
@@ -76,8 +53,29 @@ ssl_client_verify_header = SSL_CLIENT_VERIFY
 
 ~~~
 
-Hiera 
------
+Hiera-eyaml 
+-----------
+
+It is recomended to use [Hiera EYAML](https://github.com/TomPoulton/hiera-eyaml) to store secret values. The keys must be created on the first node.
+
+~~~
+# mkdir /etc/puppet/secure
+# cd /etc/puppet/secure/
+# eyaml createkeys
+[hiera-eyaml-core] Created key directory: ./keys
+Keys created OK
+# chown -R puppet:puppet /etc/puppet/secure/keys
+# chmod -R 0500 /etc/puppet/secure/keys
+# chmod 0400 /etc/puppet/secure/keys/*.pem
+~~~
+
+To configure ``eyaml(1)`` itself, the following file should be created: ``/etc/eyaml/config.yaml``
+
+~~~yaml
+---
+pkcs7_private_key: '/etc/puppet/secure/keys/private_key.pkcs7.pem'
+pkcs7_public_key: '/etc/puppet/secure/keys/public_key.pkcs7.pem'
+~~~
 
 Hiera is configured to search for values in the generic configuration repository, then in a few files for all nodes, then in files specific for each *role*.
 
@@ -99,3 +97,14 @@ Hiera is configured to search for values in the generic configuration repository
   - generic/%{osfamily}/common
 
 ~~~
+
+Node bootstraping
+-----------------
+
+Setting up the directory layout can be done once, but you will still have to do some bootstraping on other newly installed nodes. Those steps will be handled by the bootsystem eventually.
+
+The steps are:
+
+* Distributing the puppet configuration
+* Distributing the hiera configuration and keys
+* Mounting ``/admin``
