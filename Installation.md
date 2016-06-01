@@ -26,3 +26,25 @@ The layout setup should be done on the first node with ``/admin`` available. Thi
     * ``privatefiles`` (Symbolic link to ``/admin/restricted/hpc-privatedata/files``)
   * ``public``
     * ``http``
+
+Puppet and Hiera
+----------------
+
+
+
+Hiera-eyaml bootstraping
+------------------------
+
+It is recomended to use [Hiera EYAML](https://github.com/TomPoulton/hiera-eyaml) to store secret values. The keys must be created on the first node.
+
+~~~
+# mkdir /etc/puppet/secure
+# cd /etc/puppet/secure/
+# eyaml createkeys
+[hiera-eyaml-core] Created key directory: ./keys
+Keys created OK
+# chown -R puppet:puppet /etc/puppet/secure/keys
+# chmod -R 0500 /etc/puppet/secure/keys
+# chmod 0400 /etc/puppet/secure/keys/*.pem
+~~~
+
