@@ -1,6 +1,7 @@
 * [Dependencies](Dependencies)
 * [Installation](Installation)
 * [Cluster Definition](Cluster Definition)
+* [Glossary](Glossary)
 * Operations
   * [Clara](Operations Clara)
   * [MariaDB/Galera](Operations MariaDB Galera)
