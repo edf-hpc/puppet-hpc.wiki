@@ -1,5 +1,5 @@
 * [Dependencies](Dependencies)
-* [Cluster Definition]()
+* [Cluster Definition]
 * [Installation](Installation)
 * Operations
   * [Clara](Operations Clara)
