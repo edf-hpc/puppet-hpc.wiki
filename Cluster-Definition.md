@@ -118,10 +118,6 @@ bondcfg:
       'options':  'mode=active-backup primary=eth2'
 ~~~
 
-Master Network
---------------
-
-
 Node definitions
 ================
 
