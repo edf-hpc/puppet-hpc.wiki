@@ -90,11 +90,11 @@ Hiera is configured to search for values in the generic configuration repository
   :pkcs7_public_key:  /etc/puppet/secure/keys/public_key.pkcs7.pem
   :extension:         'yaml'
 :hierarchy:
-  - private/thcluster/roles/%{puppet_role}
+  - private/default/roles/%{puppet_role}
   - generic/default/roles/%{puppet_role}
   - private/cluster
   - private/network
-  - private/edf_hpc
+  - private/default
   - generic/common
   - generic/%{osfamily}/common
 
