@@ -1,6 +1,6 @@
 * [Dependencies](Dependencies)
-* [Cluster Definition]
 * [Installation](Installation)
+* [Cluster Definition](Cluster Definition)
 * Operations
   * [Clara](Operations Clara)
   * [MariaDB/Galera](Operations MariaDB Galera)
@@ -17,5 +17,7 @@
     * [functions](Puppet hpclib functions)
     * [resources](Puppet hpclib resources)
 * Internals
+  * [Roles and Profiles](Internals Roles and Profiles)
+  * [Hiera](Internals Hiera)
   * [mod clara](Internals mod clara)
   
