@@ -27,11 +27,6 @@ The layout setup should be done on the first node with ``/admin`` available. Thi
   * ``public``
     * ``http``
 
-Puppet and Hiera
-----------------
-
-
-
 Hiera-eyaml bootstraping
 ------------------------
 
@@ -47,4 +42,17 @@ Keys created OK
 # chmod -R 0500 /etc/puppet/secure/keys
 # chmod 0400 /etc/puppet/secure/keys/*.pem
 ~~~
+
+To configure ``eyaml(1)`` itself, the following file should be created: ``/etc/eyaml/config.yaml``
+
+~~~yaml
+---
+pkcs7_private_key: '/etc/puppet/secure/keys/private_key.pkcs7.pem'
+pkcs7_public_key: '/etc/puppet/secure/keys/public_key.pkcs7.pem'
+EOF
+~~~
+
+Puppet and Hiera
+----------------
+
 
