@@ -5,7 +5,7 @@ Here, we are going to describe this architecture and how it should be defined to
 Architecture
 ============
 
-![](https://github.com/edf-hpc/puppet-hpc/wiki/imgs/cluster_architecture.svg)
+![](https://github.com/edf-hpc/puppet-hpc/wiki/imgs/cluster_architecture.png)
 
 Network definitions
 ===================
