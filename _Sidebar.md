@@ -1,6 +1,7 @@
 * [Dependencies](Dependencies)
 * [Installation](Installation)
 * [Cluster Definition](Cluster Definition)
+* [Debugging](Debugging)
 * [Glossary](Glossary)
 * Operations
   * [Clara](Operations Clara)
