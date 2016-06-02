@@ -121,3 +121,49 @@ bondcfg:
 Node definitions
 ================
 
+Nodes are defined in a hiera array called ``master_network``. This structure is derived from an internal CSV file format. Each array "line" defines one node and its network configuration.
+
+Each line consist of five comma separated lists of values, and three lists of associations between those values.
+
+The value lists are:
+
+* MAC addresses
+* Interface devices
+* Hostnames
+* IPv4 Addresses
+* IPv4 Net Masks
+
+The associations reference each list with an index starting at 0. The associations are:
+
+* DHCP Configuration, "MAC addresses" <-> "Hostnames" <-> "IPv4 Addresses"
+* Node Configuration, "Interfaces devices" <-> "IPv4 Addresses" <-> "IPv4 Netmask"
+* DNS/Hosts Configuration, "Hostnames" <-> "IPv4 Addresses"
+
+Example:
+
+~~~yaml
+master_network:
+  #MAC_Addr;Interfaces;Hostnames;Addresses;NetMask;DHCP(Mac_Addr@Hostname@Address);Config(Interface@Address@Netmask);Hosts(Hostname@Address)
+  - 52:54:00:ba:9d:ac,52:54:00:43:d9:45,52:54:00:8a:aa:30,52:54:00:8a:0b:d2;bond0,bond1;genmisc1,wangenmisc1;172.16.2.21,172.17.42.45;255.255.248.0,255.255.255.0;0@0@0;0@0@0,1@1@1;0@0,1@1
+
+~~~
+
+This example define one node (``genmisc1``) with the following configuration:
+
+* DHCP
+  * ``52:54:00:ba:9d:ac`` ``genmisc1`` ``172.16.2.21``
+* Network configuration on the node
+  * ``bond0`` ``172.16.2.21`` ``255.255.248.0``
+  * ``bond1`` ``172.17.42.45`` ``255.255.255.0``
+* DNS and Hosts
+  * ``genmisc1`` ``172.16.2.21``
+  * ``wangenmisc1`` ``172.17.42.45``
+
+All lists are optional, so it's possible to define element that just define a Hosts/DNS configuration (for virtual IP addresses for instance):
+
+~~~yaml
+master_network:
+  #MAC_Addr;Interfaces;Hostnames;Addresses;NetMask;DHCP(Mac_Addr@Hostname@Address);Config(Interface@Address@Netmask);Hosts(Hostname@Address)
+  - ;;genmisc;172.16.2.20;;;;0@0
+
+~~~
